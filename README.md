@@ -8,7 +8,7 @@ Momentum combines tasks, habits, focus sessions, calendar planning, and producti
 
 | Resource | Link |
 | --- | --- |
-| Live demo | [momentum-productivity-suite.vercel.app](https://momentum-productivity-suite.vercel.app) |
+| Live demo | [mahmoudalmodalal.github.io/momentum-productivity-suite](https://mahmoudalmodalal.github.io/momentum-productivity-suite/) |
 | Repository | [github.com/MahmoudAlmodalal/momentum-productivity-suite](https://github.com/MahmoudAlmodalal/momentum-productivity-suite) |
 | Frontend | `frontend/` |
 | Backend API | `backend/` |
