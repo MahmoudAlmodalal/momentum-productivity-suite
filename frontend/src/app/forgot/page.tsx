@@ -40,7 +40,7 @@ export default function ForgotPasswordPage() {
 
   if (isSubmitted) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-blue-50 flex items-center justify-center p-4">
+      <div className="min-h-screen bg-[#f7f8f5] flex items-center justify-center p-4">
         <div className="max-w-md w-full">
           {/* Back to Home */}
           <Link 
@@ -71,7 +71,7 @@ export default function ForgotPasswordPage() {
             <div className="space-y-4">
               <Link
                 href="/login"
-                className="w-full inline-flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all duration-200"
+                className="w-full inline-flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-[#17231d] hover:bg-[#2d4436] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all duration-200"
               >
                 Back to Sign In
               </Link>
@@ -91,7 +91,7 @@ export default function ForgotPasswordPage() {
           {/* Footer */}
           <div className="text-center mt-8">
             <p className="text-xs text-gray-500">
-              © 2024 LOCKED IN. All rights reserved.
+              © 2026 Momentum. Built for focused progress.
             </p>
           </div>
         </div>
@@ -100,7 +100,7 @@ export default function ForgotPasswordPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-[#f7f8f5] flex items-center justify-center p-4">
       <div className="max-w-md w-full">
         {/* Back to Home */}
         <Link 
@@ -115,7 +115,7 @@ export default function ForgotPasswordPage() {
         <div className="bg-white rounded-2xl shadow-xl p-8 border border-gray-100">
           {/* Header */}
           <div className="text-center mb-8">
-            <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl mb-4">
+            <div className="inline-flex items-center justify-center w-16 h-16 bg-[#17231d] rounded-2xl mb-4">
               <Mail className="w-8 h-8 text-white" />
             </div>
             <h1 className="text-2xl font-bold text-gray-900 mb-2">Forgot Password?</h1>
@@ -161,7 +161,7 @@ export default function ForgotPasswordPage() {
               type="submit"
               disabled={isLoading}
               className={cn(
-                "w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all duration-200",
+                "w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-[#17231d] hover:bg-[#2d4436] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all duration-200",
                 isLoading && "opacity-50 cursor-not-allowed"
               )}
             >
@@ -182,7 +182,7 @@ export default function ForgotPasswordPage() {
               Remember your password?{' '}
               <Link
                 href="/login"
-                className="font-medium text-blue-600 hover:text-blue-500 transition-colors"
+                className="font-medium text-[#557060] hover:text-[#294334] transition-colors"
               >
                 Sign in here
               </Link>
@@ -193,7 +193,7 @@ export default function ForgotPasswordPage() {
         {/* Footer */}
         <div className="text-center mt-8">
           <p className="text-xs text-gray-500">
-            © 2024 LOCKED IN. All rights reserved.
+            © 2026 Momentum. Built for focused progress.
           </p>
         </div>
       </div>

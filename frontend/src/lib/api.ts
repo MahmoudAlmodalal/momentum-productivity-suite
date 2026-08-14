@@ -1,6 +1,28 @@
 const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api";
 
+export interface ApiUser {
+  id: string | number;
+  name: string;
+  email: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface AuthResponse {
+  access_token?: string;
+  token?: string;
+  user?: ApiUser;
+  message?: string;
+}
+
+export interface ApiTask {
+  id: string | number;
+  status?: string;
+  due_date?: string | null;
+  [key: string]: unknown;
+}
+
 class ApiClient {
   // -------------------------------
   // ✅ PRIVATE: Build request headers
@@ -45,24 +67,25 @@ class ApiClient {
     }
 
     // Parse JSON safely
-    let data: any = null;
+    let data: unknown = null;
     try {
       data = await response.json();
     } catch {
-      data = { message: "Network error" };
+      data = { message: "Network error" } as const;
     }
 
     // Handle errors
     if (!response.ok) {
+      const errorData = data as { message?: string; errors?: Record<string, string[]> };
       const message =
-        data?.message ||
-        (data?.errors
-          ? Object.values(data.errors).flat().join(", ")
+        errorData.message ||
+        (errorData.errors
+          ? Object.values(errorData.errors).flat().join(", ")
           : `HTTP ${response.status}`);
       throw new Error(message);
     }
 
-    return data;
+    return data as T;
   }
 
   // -------------------------------
@@ -73,8 +96,8 @@ class ApiClient {
     email: string,
     password: string,
     password_confirmation: string
-  ) {
-    return this.request("/register", {
+  ): Promise<AuthResponse> {
+    return this.request<AuthResponse>("/register", {
       method: "POST",
       body: JSON.stringify({
         name: username,
@@ -86,7 +109,7 @@ class ApiClient {
   }
 
   async login(email: string, password: string) {
-    const res = await this.request<any>("/login", {
+    const res = await this.request<AuthResponse>("/login", {
       method: "POST",
       body: JSON.stringify({ email, password }),
     });
@@ -119,8 +142,8 @@ class ApiClient {
     }
   }
 
-  async getUser() {
-    return this.request("/user");
+  async getUser(): Promise<ApiUser> {
+    return this.request<ApiUser>("/user");
   }
 
   // -------------------------------
@@ -206,8 +229,8 @@ class ApiClient {
   // -------------------------------
   // ✅ TASKS ENDPOINTS
   // -------------------------------
-  async getTasks() {
-    return this.request("/tasks");
+  async getTasks(): Promise<ApiTask[]> {
+    return this.request<ApiTask[]>("/tasks");
   }
 
   async createTask(task: any) {

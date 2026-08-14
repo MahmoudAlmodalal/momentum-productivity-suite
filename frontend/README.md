@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Momentum Web
 
-## Getting Started
+The Momentum web application is built with Next.js 15, React 19, TypeScript, and Tailwind CSS. It contains the public product experience, authentication flows, and the protected productivity dashboard.
 
-First, run the development server:
+## Run locally
 
 ```bash
+npm install
+cp env.sample.txt .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000` in a browser. Set `NEXT_PUBLIC_API_URL` in `.env.local` to the Laravel API base URL, such as `http://localhost:8000/api`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Build for production
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm run start
+```
 
-## Learn More
+The build runs the Next.js type checker and static page generation. Keep the frontend and backend API origins aligned before testing authentication or dashboard data.
 
-To learn more about Next.js, take a look at the following resources:
+## Main routes
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Route | Purpose |
+| --- | --- |
+| `/` | Momentum product landing page |
+| `/login` | User sign-in |
+| `/register` | New account creation |
+| `/forgot` | Password recovery |
+| `/dashboard` | Authenticated workspace overview |
+| `/dashboard/tasks` | Task management |
+| `/dashboard/habits` | Habit tracking |
+| `/dashboard/pomodoro` | Focus sessions |
+| `/dashboard/calendar` | Calendar planning |
+| `/dashboard/reports` | Productivity reports |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Frontend conventions
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Reusable API behavior belongs in `src/lib/api.ts`, auth state belongs in `src/lib/auth.ts` and `src/lib/hooks.ts`, and page-level experiences live under `src/app`. New UI should preserve the Momentum design language: deep forest green, sage surfaces, warm amber highlights, generous spacing, visible focus states, and responsive layouts.

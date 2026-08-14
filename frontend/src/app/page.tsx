@@ -1,23 +1,73 @@
 'use client';
 
-import { useEffect } from 'react';
-import { useRouter } from 'next/navigation';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { useAuth } from '@/lib/hooks';
-import { 
-  CheckSquare, 
-  Calendar, 
-  Target, 
-  Clock, 
-  BarChart3, 
-  Users, 
+import {
   ArrowRight,
-  Star
+  BarChart3,
+  CalendarDays,
+  Check,
+  CheckCircle2,
+  ChevronDown,
+  Clock3,
+  ListChecks,
+  Menu,
+  Play,
+  Sparkles,
+  Target,
+  X,
+  Zap,
 } from 'lucide-react';
+
+const features = [
+  {
+    icon: ListChecks,
+    eyebrow: 'Plan clearly',
+    title: 'Tasks that move work forward',
+    description: 'Turn a busy list into a calm, prioritized plan with deadlines, categories, and progress in one view.',
+    accent: 'sage',
+  },
+  {
+    icon: Target,
+    eyebrow: 'Build consistency',
+    title: 'Habits with visible momentum',
+    description: 'Make routines measurable, keep streaks alive, and use small wins to build lasting consistency.',
+    accent: 'amber',
+  },
+  {
+    icon: Clock3,
+    eyebrow: 'Protect focus',
+    title: 'Deep work, timed well',
+    description: 'Use focused Pomodoro sessions and intentional breaks to make your best work easier to repeat.',
+    accent: 'blue',
+  },
+  {
+    icon: BarChart3,
+    eyebrow: 'Learn weekly',
+    title: 'Progress you can understand',
+    description: 'See where your time goes with practical reports that turn activity into better decisions.',
+    accent: 'violet',
+  },
+] as const;
+
+const steps = [
+  ['01', 'Capture what matters', 'Collect tasks, habits, and commitments before they get lost in your head.'],
+  ['02', 'Choose your focus', 'Shape a realistic day around the work that deserves your attention now.'],
+  ['03', 'Build momentum', 'Review your progress, adjust your system, and keep moving with intention.'],
+] as const;
+
+const sampleTasks = [
+  { label: 'Outline the product launch', tag: 'High focus', done: true },
+  { label: 'Review weekly priorities', tag: 'Planning', done: false },
+  { label: 'Read for 20 minutes', tag: 'Habit', done: false },
+];
 
 export default function Home() {
   const { isAuthenticated, isLoading } = useAuth();
   const router = useRouter();
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     if (!isLoading && isAuthenticated) {
@@ -27,319 +77,233 @@ export default function Home() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 flex items-center justify-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+      <div className="flex min-h-screen items-center justify-center bg-[#f7f8f5]">
+        <div className="flex items-center gap-3 text-sm font-medium text-[#52645b]">
+          <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-[#6f907b]" />
+          Preparing your workspace
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50">
-      {/* Navigation */}
-      <nav className="bg-white/80 backdrop-blur-md border-b border-gray-200 sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
-            <div className="flex items-center">
-              <div className="flex-shrink-0 flex items-center">
-                <div className="w-8 h-8 bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg flex items-center justify-center">
-                  <CheckSquare className="w-5 h-5 text-white" />
-                </div>
-                <span className="ml-2 text-xl font-bold text-gray-900">LOCKED IN</span>
-              </div>
-            </div>
-            <div className="flex items-center space-x-4">
-              <Link
-                href="/login"
-                className="text-gray-600 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium transition-colors"
-              >
-                Sign In
-              </Link>
-              <Link
-                href="/register"
-                className="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:from-blue-700 hover:to-purple-700 transition-all duration-200"
-              >
-                Get Started
-              </Link>
-            </div>
-          </div>
-        </div>
-      </nav>
+    <div className="min-h-screen overflow-hidden bg-[#f7f8f5] text-[#17231d]">
+      <header className="sticky top-0 z-50 border-b border-[#dfe6df]/80 bg-[#f7f8f5]/90 backdrop-blur-xl">
+        <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-10">
+          <Link href="/" className="group flex items-center gap-3" aria-label="Momentum home">
+            <span className="flex h-10 w-10 items-center justify-center rounded-[13px] bg-[#17231d] text-[#e8f1e8] shadow-[0_8px_20px_rgba(23,35,29,0.16)] transition-transform duration-200 group-hover:-rotate-3">
+              <Zap className="h-5 w-5" strokeWidth={2.5} />
+            </span>
+            <span className="text-[17px] font-semibold tracking-[-0.02em] text-[#17231d]">Momentum</span>
+          </Link>
 
-      {/* Hero Section */}
-      <section className="relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-16">
-          <div className="text-center">
-            <h1 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6">
-              Unlock Your
-              <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent"> Productivity</span>
-            </h1>
-            <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
-              The ultimate productivity suite that combines task management, habit tracking, 
-              Pomodoro timer, and calendar integration to help you achieve your goals.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link
-                href="/register"
-                className="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-8 py-4 rounded-lg text-lg font-semibold hover:from-blue-700 hover:to-purple-700 transition-all duration-200 flex items-center justify-center"
-              >
-                Start Free Trial
-                <ArrowRight className="ml-2 w-5 h-5" />
-              </Link>
-              <Link
-                href="/login"
-                className="border-2 border-gray-300 text-gray-700 px-8 py-4 rounded-lg text-lg font-semibold hover:border-gray-400 hover:bg-gray-50 transition-all duration-200"
-              >
-                Sign In
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+          <nav className="hidden items-center gap-8 text-sm font-medium text-[#64736a] md:flex" aria-label="Main navigation">
+            <a className="transition-colors hover:text-[#17231d]" href="#features">Features</a>
+            <a className="transition-colors hover:text-[#17231d]" href="#workflow">How it works</a>
+            <a className="transition-colors hover:text-[#17231d]" href="#principles">Principles</a>
+          </nav>
 
-      {/* Features Section */}
-      <section className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              Everything You Need to Stay Productive
-            </h2>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Powerful features designed to help you manage tasks, build habits, 
-              and maximize your productivity.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {/* Task Management */}
-            <div className="bg-gradient-to-br from-blue-50 to-blue-100 p-8 rounded-2xl border border-blue-200">
-              <div className="w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center mb-6">
-                <CheckSquare className="w-6 h-6 text-white" />
-              </div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-4">Task Management</h3>
-              <p className="text-gray-600 mb-6">
-                Create, organize, and track tasks with categories, priorities, and deadlines. 
-                Never miss an important task again.
-              </p>
-              <ul className="space-y-2 text-sm text-gray-600">
-                <li className="flex items-center">
-                  <Star className="w-4 h-4 text-blue-600 mr-2" />
-                  Priority-based organization
-                </li>
-                <li className="flex items-center">
-                  <Star className="w-4 h-4 text-blue-600 mr-2" />
-                  Progress tracking
-                </li>
-                <li className="flex items-center">
-                  <Star className="w-4 h-4 text-blue-600 mr-2" />
-                  Deadline reminders
-                </li>
-              </ul>
-            </div>
-
-            {/* Calendar Integration */}
-            <div className="bg-gradient-to-br from-purple-50 to-purple-100 p-8 rounded-2xl border border-purple-200">
-              <div className="w-12 h-12 bg-purple-600 rounded-xl flex items-center justify-center mb-6">
-                <Calendar className="w-6 h-6 text-white" />
-              </div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-4">Calendar Integration</h3>
-              <p className="text-gray-600 mb-6">
-                Visualize your schedule with our integrated calendar. See deadlines, 
-                events, and tasks in one unified view.
-              </p>
-              <ul className="space-y-2 text-sm text-gray-600">
-                <li className="flex items-center">
-                  <Star className="w-4 h-4 text-purple-600 mr-2" />
-                  FullCalendar integration
-                </li>
-                <li className="flex items-center">
-                  <Star className="w-4 h-4 text-purple-600 mr-2" />
-                  Multiple view modes
-                </li>
-                <li className="flex items-center">
-                  <Star className="w-4 h-4 text-purple-600 mr-2" />
-                  Event management
-                </li>
-              </ul>
-            </div>
-
-            {/* Habit Tracker */}
-            <div className="bg-gradient-to-br from-green-50 to-green-100 p-8 rounded-2xl border border-green-200">
-              <div className="w-12 h-12 bg-green-600 rounded-xl flex items-center justify-center mb-6">
-                <Target className="w-6 h-6 text-white" />
-              </div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-4">Habit Tracker</h3>
-              <p className="text-gray-600 mb-6">
-                Build positive routines and track your progress. Monitor streaks 
-                and celebrate your achievements.
-              </p>
-              <ul className="space-y-2 text-sm text-gray-600">
-                <li className="flex items-center">
-                  <Star className="w-4 h-4 text-green-600 mr-2" />
-                  Streak tracking
-                </li>
-                <li className="flex items-center">
-                  <Star className="w-4 h-4 text-green-600 mr-2" />
-                  Progress visualization
-                </li>
-                <li className="flex items-center">
-                  <Star className="w-4 h-4 text-green-600 mr-2" />
-                  Daily reminders
-                </li>
-              </ul>
-            </div>
-
-            {/* Pomodoro Timer */}
-            <div className="bg-gradient-to-br from-orange-50 to-orange-100 p-8 rounded-2xl border border-orange-200">
-              <div className="w-12 h-12 bg-orange-600 rounded-xl flex items-center justify-center mb-6">
-                <Clock className="w-6 h-6 text-white" />
-              </div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-4">Pomodoro Timer</h3>
-              <p className="text-gray-600 mb-6">
-                Boost your focus with the Pomodoro technique. Work in focused intervals 
-                with built-in break reminders.
-              </p>
-              <ul className="space-y-2 text-sm text-gray-600">
-                <li className="flex items-center">
-                  <Star className="w-4 h-4 text-orange-600 mr-2" />
-                  Customizable intervals
-                </li>
-                <li className="flex items-center">
-                  <Star className="w-4 h-4 text-orange-600 mr-2" />
-                  Audio notifications
-                </li>
-                <li className="flex items-center">
-                  <Star className="w-4 h-4 text-orange-600 mr-2" />
-                  Session tracking
-                </li>
-              </ul>
-            </div>
-
-            {/* Analytics */}
-            <div className="bg-gradient-to-br from-indigo-50 to-indigo-100 p-8 rounded-2xl border border-indigo-200">
-              <div className="w-12 h-12 bg-indigo-600 rounded-xl flex items-center justify-center mb-6">
-                <BarChart3 className="w-6 h-6 text-white" />
-              </div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-4">Analytics & Reports</h3>
-              <p className="text-gray-600 mb-6">
-                Get insights into your productivity patterns. Generate PDF reports 
-                and track your progress over time.
-              </p>
-              <ul className="space-y-2 text-sm text-gray-600">
-                <li className="flex items-center">
-                  <Star className="w-4 h-4 text-indigo-600 mr-2" />
-                  PDF report generation
-                </li>
-                <li className="flex items-center">
-                  <Star className="w-4 h-4 text-indigo-600 mr-2" />
-                  Productivity metrics
-                </li>
-                <li className="flex items-center">
-                  <Star className="w-4 h-4 text-indigo-600 mr-2" />
-                  Progress visualization
-                </li>
-              </ul>
-            </div>
-
-            {/* Team Collaboration */}
-            <div className="bg-gradient-to-br from-pink-50 to-pink-100 p-8 rounded-2xl border border-pink-200">
-              <div className="w-12 h-12 bg-pink-600 rounded-xl flex items-center justify-center mb-6">
-                <Users className="w-6 h-6 text-white" />
-              </div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-4">Team Collaboration</h3>
-              <p className="text-gray-600 mb-6">
-                Work together with your team. Assign tasks, track progress, 
-                and collaborate effectively.
-              </p>
-              <ul className="space-y-2 text-sm text-gray-600">
-                <li className="flex items-center">
-                  <Star className="w-4 h-4 text-pink-600 mr-2" />
-                  Task assignment
-                </li>
-                <li className="flex items-center">
-                  <Star className="w-4 h-4 text-pink-600 mr-2" />
-                  Role-based access
-                </li>
-                <li className="flex items-center">
-                  <Star className="w-4 h-4 text-pink-600 mr-2" />
-                  Team analytics
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="py-20 bg-gradient-to-r from-blue-600 to-purple-600">
-        <div className="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
-            Ready to Transform Your Productivity?
-          </h2>
-          <p className="text-xl text-blue-100 mb-8">
-            Join thousands of users who have already unlocked their potential with LOCKED IN.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link
-              href="/register"
-              className="bg-white text-blue-600 px-8 py-4 rounded-lg text-lg font-semibold hover:bg-gray-100 transition-all duration-200 flex items-center justify-center"
-            >
-              Start Your Free Trial
-              <ArrowRight className="ml-2 w-5 h-5" />
+          <div className="hidden items-center gap-3 md:flex">
+            <Link href="/login" className="rounded-full px-4 py-2.5 text-sm font-semibold text-[#52645b] transition-colors hover:text-[#17231d]">
+              Sign in
             </Link>
-            <Link
-              href="/login"
-              className="border-2 border-white text-white px-8 py-4 rounded-lg text-lg font-semibold hover:bg-white hover:text-blue-600 transition-all duration-200"
-            >
-              Sign In
+            <Link href="/register" className="inline-flex items-center gap-2 rounded-full bg-[#17231d] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_8px_18px_rgba(23,35,29,0.14)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#2d4436]">
+              Start building
+              <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
-        </div>
-      </section>
 
-      {/* Footer */}
-      <footer className="bg-gray-900 text-white py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-            <div>
-              <div className="flex items-center mb-4">
-                <div className="w-8 h-8 bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg flex items-center justify-center">
-                  <CheckSquare className="w-5 h-5 text-white" />
-                </div>
-                <span className="ml-2 text-xl font-bold">LOCKED IN</span>
-              </div>
-              <p className="text-gray-400">
-                The ultimate productivity suite for modern professionals.
-              </p>
-            </div>
-            <div>
-              <h3 className="text-lg font-semibold mb-4">Product</h3>
-              <ul className="space-y-2 text-gray-400">
-                <li><Link href="#" className="hover:text-white transition-colors">Features</Link></li>
-                <li><Link href="#" className="hover:text-white transition-colors">Pricing</Link></li>
-                <li><Link href="#" className="hover:text-white transition-colors">Updates</Link></li>
-              </ul>
-            </div>
-            <div>
-              <h3 className="text-lg font-semibold mb-4">Support</h3>
-              <ul className="space-y-2 text-gray-400">
-                <li><Link href="#" className="hover:text-white transition-colors">Help Center</Link></li>
-                <li><Link href="#" className="hover:text-white transition-colors">Contact Us</Link></li>
-                <li><Link href="#" className="hover:text-white transition-colors">Status</Link></li>
-              </ul>
-            </div>
-            <div>
-              <h3 className="text-lg font-semibold mb-4">Legal</h3>
-              <ul className="space-y-2 text-gray-400">
-                <li><Link href="#" className="hover:text-white transition-colors">Privacy Policy</Link></li>
-                <li><Link href="#" className="hover:text-white transition-colors">Terms of Service</Link></li>
-                <li><Link href="#" className="hover:text-white transition-colors">Cookie Policy</Link></li>
-              </ul>
-            </div>
-          </div>
-          <div className="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
-            <p>&copy; 2024 LOCKED IN. All rights reserved.</p>
-          </div>
+          <button
+            type="button"
+            className="rounded-xl p-2 text-[#17231d] md:hidden"
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
         </div>
+
+        {menuOpen && (
+          <div className="border-t border-[#dfe6df] bg-[#f7f8f5] px-5 py-5 md:hidden">
+            <nav className="flex flex-col gap-4 text-sm font-semibold text-[#52645b]" aria-label="Mobile navigation">
+              <a href="#features" onClick={() => setMenuOpen(false)}>Features</a>
+              <a href="#workflow" onClick={() => setMenuOpen(false)}>How it works</a>
+              <a href="#principles" onClick={() => setMenuOpen(false)}>Principles</a>
+              <div className="flex gap-3 border-t border-[#dfe6df] pt-4">
+                <Link href="/login" className="rounded-full border border-[#cbd8ce] px-4 py-2.5">Sign in</Link>
+                <Link href="/register" className="rounded-full bg-[#17231d] px-4 py-2.5 text-white">Start building</Link>
+              </div>
+            </nav>
+          </div>
+        )}
+      </header>
+
+      <main>
+        <section className="hero-grid relative border-b border-[#e3e9e2]">
+          <div className="mx-auto grid max-w-7xl items-center gap-16 px-5 pb-20 pt-16 sm:px-8 sm:pt-24 lg:grid-cols-[1.02fr_0.98fr] lg:px-10 lg:pb-28 lg:pt-24">
+            <div className="relative z-10 max-w-2xl">
+              <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-[#cbd8ce] bg-white/70 px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.15em] text-[#557060]">
+                <Sparkles className="h-3.5 w-3.5 text-[#c88c3d]" />
+                A calmer way to make progress
+              </div>
+              <h1 className="max-w-[680px] text-balance text-[3.35rem] font-semibold leading-[0.98] tracking-[-0.065em] text-[#17231d] sm:text-6xl lg:text-[5.6rem]">
+                Build a rhythm for work that matters.
+              </h1>
+              <p className="mt-7 max-w-xl text-lg leading-8 text-[#64736a] sm:text-xl">
+                Momentum brings tasks, habits, focus sessions, and reflection into one thoughtful workspace—so progress feels clear, not chaotic.
+              </p>
+              <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+                <Link href="/register" className="group inline-flex items-center justify-center gap-3 rounded-full bg-[#17231d] px-6 py-3.5 text-base font-semibold text-white shadow-[0_12px_24px_rgba(23,35,29,0.17)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#2d4436]">
+                  Create your workspace
+                  <ArrowRight className="h-4.5 w-4.5 transition-transform duration-200 group-hover:translate-x-1" />
+                </Link>
+                <a href="#workflow" className="inline-flex items-center justify-center gap-2 rounded-full border border-[#cbd8ce] bg-white/60 px-6 py-3.5 text-base font-semibold text-[#34473b] transition-colors hover:bg-white">
+                  <Play className="h-4 w-4 fill-current" />
+                  See how it works
+                </a>
+              </div>
+              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-[#718077]">
+                <span className="inline-flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-[#6f907b]" />No credit card required</span>
+                <span className="inline-flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-[#6f907b]" />Built for real routines</span>
+              </div>
+            </div>
+
+            <div className="relative mx-auto w-full max-w-[560px] lg:justify-self-end">
+              <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-[#efd9b1]/50 blur-3xl" />
+              <div className="absolute -bottom-10 -left-10 h-48 w-48 rounded-full bg-[#cadfd0]/70 blur-3xl" />
+              <div className="relative rounded-[28px] border border-white/90 bg-[#17231d] p-3 shadow-[0_28px_80px_rgba(36,58,45,0.22)] sm:p-4">
+                <div className="overflow-hidden rounded-[21px] bg-[#f7f8f5]">
+                  <div className="flex items-center justify-between border-b border-[#e1e8e0] px-5 py-4 sm:px-6">
+                    <div>
+                      <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#84958a]">Tuesday, 14 May</div>
+                      <div className="mt-1 text-lg font-semibold tracking-[-0.03em] text-[#17231d]">Good morning, Alex</div>
+                    </div>
+                    <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#dce9de] text-xs font-bold text-[#557060]">AS</div>
+                  </div>
+                  <div className="grid gap-4 p-5 sm:grid-cols-[1.08fr_0.92fr] sm:p-6">
+                    <div className="rounded-2xl border border-[#e0e8df] bg-white p-4 shadow-sm">
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs font-semibold uppercase tracking-[0.13em] text-[#84958a]">Today&apos;s focus</span>
+                        <span className="rounded-full bg-[#e8f1e8] px-2 py-1 text-[10px] font-bold text-[#557060]">3 of 5</span>
+                      </div>
+                      <div className="mt-4 space-y-3">
+                        {sampleTasks.map((task) => (
+                          <div key={task.label} className="flex items-center gap-3">
+                            <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${task.done ? 'border-[#6f907b] bg-[#6f907b] text-white' : 'border-[#cbd8ce] text-transparent'}`}>
+                              <Check className="h-3 w-3" strokeWidth={3} />
+                            </span>
+                            <div className="min-w-0">
+                              <div className={`truncate text-sm font-medium ${task.done ? 'text-[#9aaa9f] line-through' : 'text-[#34473b]'}`}>{task.label}</div>
+                              <div className="mt-0.5 text-[10px] font-medium text-[#a0afa5]">{task.tag}</div>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                      <div className="mt-5 h-1.5 overflow-hidden rounded-full bg-[#e9eee8]"><div className="h-full w-[62%] rounded-full bg-[#6f907b]" /></div>
+                    </div>
+                    <div className="space-y-4">
+                      <div className="rounded-2xl bg-[#dce9de] p-4">
+                        <div className="flex items-center justify-between text-[#557060]"><span className="text-xs font-semibold uppercase tracking-[0.13em]">Focus time</span><Clock3 className="h-4 w-4" /></div>
+                        <div className="mt-3 text-3xl font-semibold tracking-[-0.06em] text-[#294334]">02:18</div>
+                        <div className="mt-1 text-xs text-[#6a8573]">+18% from last week</div>
+                      </div>
+                      <div className="rounded-2xl border border-[#e0e8df] bg-white p-4 shadow-sm">
+                        <div className="flex items-center justify-between"><span className="text-xs font-semibold uppercase tracking-[0.13em] text-[#84958a]">Weekly rhythm</span><BarChart3 className="h-4 w-4 text-[#9caf9f]" /></div>
+                        <div className="mt-5 flex h-14 items-end gap-1.5">
+                          {[35, 58, 42, 78, 66, 91, 52].map((height, index) => <div key={index} className={`flex-1 rounded-t-md ${index === 5 ? 'bg-[#c88c3d]' : 'bg-[#cbded0]'}`} style={{ height: `${height}%` }} />)}
+                        </div>
+                        <div className="mt-2 flex justify-between text-[9px] font-semibold uppercase tracking-wider text-[#a0afa5]"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="flex items-center justify-between border-t border-[#e1e8e0] bg-[#f1f5ef] px-5 py-3 text-xs sm:px-6"><span className="font-medium text-[#728178]">One step at a time.</span><span className="font-semibold text-[#557060]">Keep going →</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="border-b border-[#e3e9e2] bg-white/60">
+          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-5 px-5 py-6 text-sm sm:px-8 lg:px-10">
+            <span className="font-medium text-[#84958a]">A simple system for intentional work</span>
+            <div className="flex flex-wrap items-center gap-x-7 gap-y-3 text-[#6a7c70]"><span className="inline-flex items-center gap-2"><ListChecks className="h-4 w-4" />Tasks</span><span className="inline-flex items-center gap-2"><Target className="h-4 w-4" />Habits</span><span className="inline-flex items-center gap-2"><Clock3 className="h-4 w-4" />Focus</span><span className="inline-flex items-center gap-2"><CalendarDays className="h-4 w-4" />Calendar</span></div>
+          </div>
+        </section>
+
+        <section id="features" className="mx-auto max-w-7xl scroll-mt-24 px-5 py-24 sm:px-8 lg:px-10 lg:py-32">
+          <div className="grid gap-12 lg:grid-cols-[0.82fr_1.18fr] lg:gap-20">
+            <div className="max-w-md">
+              <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#c88c3d]">Everything in one rhythm</span>
+              <h2 className="mt-5 text-balance text-4xl font-semibold leading-tight tracking-[-0.05em] text-[#17231d] sm:text-5xl">The essentials, without the noise.</h2>
+              <p className="mt-6 text-lg leading-8 text-[#718077]">Momentum is designed to help you decide what matters, protect the time to do it, and notice the progress you are making.</p>
+              <div className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-[#557060]"><span className="h-2 w-2 rounded-full bg-[#c88c3d]" />A workspace that gets out of your way</div>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2">
+              {features.map(({ icon: Icon, eyebrow, title, description, accent }) => (
+                <article key={title} className={`group rounded-[22px] border p-6 transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_18px_35px_rgba(38,59,45,0.08)] ${accent === 'sage' ? 'border-[#cfdfd2] bg-[#edf5ee]' : accent === 'amber' ? 'border-[#ead9bd] bg-[#fbf4e8]' : accent === 'blue' ? 'border-[#d3e0e8] bg-[#eef5f8]' : 'border-[#dfd7e8] bg-[#f5f0f8]'}`}>
+                  <div className="flex items-center justify-between"><span className="text-[10px] font-bold uppercase tracking-[0.17em] text-[#7b8b81]">{eyebrow}</span><Icon className="h-5 w-5 text-[#6f907b] transition-transform duration-200 group-hover:scale-110" /></div>
+                  <h3 className="mt-9 text-xl font-semibold tracking-[-0.035em] text-[#24352b]">{title}</h3>
+                  <p className="mt-3 text-sm leading-6 text-[#718077]">{description}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="workflow" className="scroll-mt-24 bg-[#17231d] text-[#eef5ef]">
+          <div className="mx-auto grid max-w-7xl gap-14 px-5 py-24 sm:px-8 lg:grid-cols-[0.82fr_1.18fr] lg:gap-20 lg:px-10 lg:py-28">
+            <div>
+              <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#e1b76f]">A system you can keep</span>
+              <h2 className="mt-5 text-balance text-4xl font-semibold leading-tight tracking-[-0.05em] sm:text-5xl">Progress becomes easier when the next step is obvious.</h2>
+              <p className="mt-6 max-w-md text-lg leading-8 text-[#b6c5b9]">Start with a clear intention, make space for focused work, then use your own data to improve the week that follows.</p>
+              <Link href="/register" className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#e8f1e8] px-5 py-3 text-sm font-semibold text-[#294334] transition-colors hover:bg-white">Try Momentum free <ArrowRight className="h-4 w-4" /></Link>
+            </div>
+            <div className="divide-y divide-[#3c5142] rounded-[24px] border border-[#3c5142] bg-[#203127]/70 px-6 sm:px-8">
+              {steps.map(([number, title, description]) => (
+                <div key={number} className="grid gap-4 py-7 sm:grid-cols-[58px_0.85fr_1.15fr] sm:items-start sm:gap-6">
+                  <span className="text-sm font-semibold text-[#e1b76f]">{number}</span>
+                  <h3 className="text-xl font-semibold tracking-[-0.03em] text-[#eff6f0]">{title}</h3>
+                  <p className="text-sm leading-6 text-[#aebfb2]">{description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="principles" className="scroll-mt-24 border-b border-[#e3e9e2] bg-[#fbfcfa]">
+          <div className="mx-auto grid max-w-7xl gap-12 px-5 py-24 sm:px-8 lg:grid-cols-[1fr_1fr] lg:items-center lg:px-10 lg:py-28">
+            <div className="rounded-[26px] border border-[#e0e8df] bg-[#edf5ee] p-8 sm:p-10">
+              <div className="flex items-center gap-3 text-sm font-semibold text-[#557060]"><span className="flex h-8 w-8 items-center justify-center rounded-full bg-white"><Sparkles className="h-4 w-4" /></span>Designed around attention</div>
+              <blockquote className="mt-8 text-3xl font-medium leading-tight tracking-[-0.045em] text-[#294334]">“The goal isn&apos;t to do more. It&apos;s to make the right work easier to return to.”</blockquote>
+              <div className="mt-8 flex items-center gap-3"><div className="h-9 w-9 rounded-full bg-[#c88c3d]" /><div><div className="text-sm font-semibold text-[#34473b]">The Momentum principle</div><div className="text-xs text-[#789080]">Clarity over complexity</div></div></div>
+            </div>
+            <div className="max-w-lg">
+              <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#c88c3d]">Less friction, more follow-through</span>
+              <h2 className="mt-5 text-balance text-4xl font-semibold leading-tight tracking-[-0.05em] text-[#17231d] sm:text-5xl">Your productivity system should feel like yours.</h2>
+              <p className="mt-6 text-lg leading-8 text-[#718077]">Use the structure when you need it and keep it lightweight when you do not. Momentum adapts to the way you already think and work.</p>
+              <div className="mt-8 space-y-4 text-sm font-medium text-[#4f6355]">
+                {['Clear priorities instead of endless lists', 'Visible progress instead of vague effort', 'Small, repeatable actions instead of heroic sprints'].map((item) => <div key={item} className="flex items-center gap-3"><span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#dce9de] text-[#557060]"><Check className="h-3 w-3" strokeWidth={3} /></span>{item}</div>)}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-[#e1ece2]">
+          <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-5 py-16 sm:px-8 md:flex-row md:items-center lg:px-10 lg:py-20">
+            <div><span className="text-xs font-bold uppercase tracking-[0.18em] text-[#557060]">Make today count</span><h2 className="mt-4 text-4xl font-semibold tracking-[-0.05em] text-[#17231d] sm:text-5xl">Ready to find your rhythm?</h2></div>
+            <Link href="/register" className="group inline-flex shrink-0 items-center gap-3 rounded-full bg-[#17231d] px-6 py-3.5 text-base font-semibold text-white shadow-[0_12px_24px_rgba(23,35,29,0.15)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#2d4436]">Start for free <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></Link>
+          </div>
+        </section>
+      </main>
+
+      <footer className="bg-[#17231d] text-[#dce9de]">
+        <div className="mx-auto grid max-w-7xl gap-10 px-5 py-12 sm:px-8 md:grid-cols-[1.4fr_1fr_1fr] lg:px-10">
+          <div><Link href="/" className="inline-flex items-center gap-3"><span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#e8f1e8] text-[#17231d]"><Zap className="h-4 w-4" /></span><span className="text-lg font-semibold">Momentum</span></Link><p className="mt-4 max-w-xs text-sm leading-6 text-[#9fb0a3]">A focused workspace for turning intention into consistent progress.</p></div>
+          <div><div className="text-xs font-bold uppercase tracking-[0.16em] text-[#e1b76f]">Explore</div><div className="mt-4 space-y-3 text-sm text-[#aebfb2]"><a className="block transition-colors hover:text-white" href="#features">Features</a><a className="block transition-colors hover:text-white" href="#workflow">How it works</a><Link className="block transition-colors hover:text-white" href="/register">Get started</Link></div></div>
+          <div><div className="text-xs font-bold uppercase tracking-[0.16em] text-[#e1b76f]">Account</div><div className="mt-4 space-y-3 text-sm text-[#aebfb2]"><Link className="block transition-colors hover:text-white" href="/login">Sign in</Link><Link className="block transition-colors hover:text-white" href="/forgot">Reset password</Link></div></div>
+        </div>
+        <div className="border-t border-[#33483a]"><div className="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-5 text-xs text-[#809486] sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-10"><span>© {new Date().getFullYear()} Momentum. Built for focused progress.</span><span>Tasks · Habits · Focus · Reflection</span></div></div>
       </footer>
     </div>
   );

@@ -21,9 +21,9 @@ import {
 // Configure localforage only in browser
 if (isBrowser) {
   localforage.config({
-    name: 'LOCKED_IN',
-    storeName: 'productivity_app',
-    description: 'Local storage for LOCKED IN productivity application'
+    name: 'Momentum',
+    storeName: 'momentum_workspace',
+    description: 'Local storage for the Momentum productivity workspace'
   });
 }
 
@@ -52,7 +52,7 @@ class StorageService {
       const defaultUser: User = {
         id: 'user-1',
         username: 'demo_user',
-        email: 'demo@lockedin.com',
+        email: 'demo@momentum.local',
         password: 'password123',
         role: UserRole.END_USER,
         isActive: true,
@@ -192,7 +192,7 @@ class StorageService {
     const defaultUser: User = {
       id: 'user-1',
       username: 'demo_user',
-      email: 'demo@lockedin.com',
+      email: 'demo@momentum.local',
       password: 'password123', // In real app, this would be hashed
       role: UserRole.END_USER,
       isActive: true,

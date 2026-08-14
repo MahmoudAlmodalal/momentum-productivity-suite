@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f7f8f5;
+  --foreground: #17231d;
 }
 
 @theme inline {
@@ -12,11 +12,12 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
@@ -25,7 +26,31 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
-/* Input, textarea, and select styling for better visibility */
+::selection {
+  background: #cbded0;
+  color: #17231d;
+}
+
+.hero-grid {
+  background-color: #f7f8f5;
+  background-image: linear-gradient(rgba(111, 144, 123, 0.075) 1px, transparent 1px), linear-gradient(90deg, rgba(111, 144, 123, 0.075) 1px, transparent 1px);
+  background-position: center top;
+  background-size: 42px 42px;
+}
+
+.hero-grid::after {
+  background: radial-gradient(circle at center, rgba(247, 248, 245, 0.06) 0, rgba(247, 248, 245, 0.82) 68%, #f7f8f5 100%);
+  content: "";
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+.hero-grid > div {
+  position: relative;
+  z-index: 1;
+}
+
 input[type="text"],
 input[type="email"],
 input[type="password"],
@@ -37,35 +62,25 @@ input[type="tel"],
 input[type="url"],
 textarea,
 select {
-  color: #1f2937 !important; /* Dark gray text for light backgrounds */
-  background-color: #ffffff !important; /* White background */
+  background-color: #ffffff !important;
+  color: #1f2937 !important;
 }
 
 input::placeholder,
 textarea::placeholder {
-  color: #9ca3af !important; /* Light gray placeholder text */
+  color: #9ca3af !important;
 }
 
-/* Dark mode support for input fields */
-@media (prefers-color-scheme: dark) {
-  input[type="text"],
-  input[type="email"],
-  input[type="password"],
-  input[type="number"],
-  input[type="date"],
-  input[type="time"],
-  input[type="search"],
-  input[type="tel"],
-  input[type="url"],
-  textarea,
-  select {
-    color: #f9fafb !important; /* Light text for dark backgrounds */
-    background-color: #374151 !important; /* Dark gray background */
-    border-color: #4b5563 !important; /* Slightly lighter border */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 
-  input::placeholder,
-  textarea::placeholder {
-    color: #6b7280 !important; /* Medium gray placeholder text */
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

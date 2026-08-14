@@ -1,4 +1,8 @@
 {
+  "name": "momentum-productivity-suite",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A full-stack productivity workspace for tasks, habits, focus, and reflection.",
   "dependencies": {
     "date-fns": "^4.1.0",
     "react-day-picker": "^9.11.1"

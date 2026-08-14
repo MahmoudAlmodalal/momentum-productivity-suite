@@ -1,5 +1,5 @@
 import { storage } from './storage';
-import { NotificationType } from './types';
+import { NotificationType, TaskStatus } from './types';
 
 interface Notification {
   id: string;
@@ -144,7 +144,7 @@ class NotificationService {
     const now = new Date();
     
     for (const task of tasks) {
-      if (task.dueDate && task.status !== 'completed') {
+      if (task.dueDate && task.status !== TaskStatus.DONE) {
         const dueDate = new Date(task.dueDate);
         const timeDiff = dueDate.getTime() - now.getTime();
         const hoursUntilDeadline = Math.ceil(timeDiff / (1000 * 60 * 60));

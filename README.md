@@ -1,105 +1,97 @@
-# Task Management & Productivity System
+# Momentum
 
-A web-based task and productivity management system designed to help users organize tasks, build habits, and improve focus and efficiency.  
-The platform provides full authentication, advanced task control, privacy features, and detailed productivity reports generated as PDF files.
+> A focused productivity workspace for turning intention into consistent progress.
 
----
+Momentum combines tasks, habits, focus sessions, calendar planning, and productivity reports in one calm workspace. The product is designed around a simple idea: the next step should be clear, and progress should be visible.
 
-## Overview
-This system allows users to manage daily tasks, track habits, and monitor their productivity using a structured and secure workflow.  
-It combines task management, habit tracking, and a Pomodoro-based focus system into a single, easy-to-use platform.
+## Links
 
----
+| Resource | Link |
+| --- | --- |
+| Live demo | [momentum-productivity-suite.vercel.app](https://momentum-productivity-suite.vercel.app) |
+| Repository | [github.com/MahmoudAlmodalal/momentum-productivity-suite](https://github.com/MahmoudAlmodalal/momentum-productivity-suite) |
+| Frontend | `frontend/` |
+| Backend API | `backend/` |
 
-## Features
+## Product overview
 
-### Authentication & Security
-- User registration and login  
-- Secure authentication system  
-- Protected routes and user-specific data  
-- Password-protected (locked) tasks  
+Momentum gives users one place to plan the day, protect focused work, build repeatable habits, and review the week. The public landing page introduces the product, while the authenticated dashboard provides the operational workspace.
 
-### Task Management
-- Create, edit, and delete tasks  
-- Task status tracking (pending, completed)  
-- Task prioritization  
-- Task sorting and filtering  
-- Search functionality  
+| Area | What it supports |
+| --- | --- |
+| Tasks | Creation, priorities, statuses, deadlines, filtering, categories, and progress tracking. |
+| Habits | Daily routines, streaks, completion history, and consistency tracking. |
+| Focus | Pomodoro sessions, focus history, and intentional break cycles. |
+| Calendar | A unified view for events, deadlines, and scheduled work. |
+| Reports | Productivity summaries and downloadable PDF reports. |
+| Account | Registration, login, password recovery, protected routes, and role-aware data. |
 
-### Habit Tracking
-- Create and manage daily habits  
-- Track habit consistency and progress  
-- Habit performance analytics  
+## Technology
 
-### Productivity Tools
-- Pomodoro-based productivity timer  
-- Focus session tracking  
-- Productivity insights  
+The repository is organized as a lightweight full-stack application:
 
-### Reports & Analytics
-- Generate PDF reports for:
-  - Tasks
-  - Habits
-  - Achievements and progress
-- Downloadable and shareable reports  
+| Layer | Technology |
+| --- | --- |
+| Frontend | Next.js 15, React 19, TypeScript, Tailwind CSS, Lucide icons, Framer Motion, Recharts |
+| Backend | Laravel 12, PHP 8.2+, Laravel Sanctum |
+| Data | MySQL-compatible database with Laravel migrations and Eloquent models |
+| Deployment | Vercel for the Next.js frontend; the Laravel API can be deployed to any PHP-compatible host |
 
-### User Experience
-- Responsive design for all screen sizes  
-- Clean and intuitive user interface  
-- Fast and optimized frontend performance  
+## Repository structure
 
----
+```text
+.
+├── frontend/       # Next.js application and authenticated dashboard
+├── backend/        # Laravel API, models, policies, jobs, and migrations
+├── README.md       # Product and developer documentation
+└── LICENSE         # Project license
+```
 
-## Tech Stack
+## Local development
 
 ### Frontend
-- Next.js  
-- React  
-- HTML5  
-- CSS3  
+
+```bash
+cd frontend
+npm install
+cp env.sample.txt .env.local
+npm run dev
+```
+
+The frontend runs on `http://localhost:3000` by default. Set `NEXT_PUBLIC_API_URL` in `.env.local` to the URL of the Laravel API, for example `http://localhost:8000/api`.
 
 ### Backend
-- PHP  
 
-### Database
-- MySQL  
+```bash
+cd backend
+composer install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate
+php artisan serve
+```
 
-### Additional Tools
-- PDF generation library  
-- Authentication & authorization logic  
+Configure the database connection and Sanctum settings in `backend/.env` before running migrations. The API runs on `http://localhost:8000` by default.
 
----
+### Validation
 
-## System Capabilities
-- Role-based and user-specific task management  
-- Secure handling of private and locked tasks  
-- Scalable structure for future features  
-- Clean and maintainable codebase  
+Run the production build from the frontend directory:
 
----
+```bash
+cd frontend
+npm run build
+```
 
-## Use Cases
-- Personal task organization  
-- Habit building and tracking  
-- Productivity and focus improvement  
-- Daily, weekly, and monthly performance reviews  
+The build is expected to complete without TypeScript errors before changes are pushed.
 
----
+## API surface
 
-## Installation & Setup
+Public authentication endpoints include `POST /api/register`, `POST /api/login`, `POST /api/forgot-password`, and `POST /api/reset-password`. Protected endpoints use Laravel Sanctum and cover the authenticated user, tasks, categories, habits, habit entries, calendar events, Pomodoro sessions, and notifications.
 
-1. Clone the repository  
-2. Install frontend dependencies  
-3. Configure backend environment  
-4. Set up the database  
-5. Run the development servers  
+## Design direction
 
----
-
-## Project Status
-The project is complete and functional, with room for future enhancements such as notifications, calendar integration, and advanced analytics.
-
----
+Momentum uses a restrained editorial palette built around deep forest green, soft sage, warm amber accents, generous whitespace, and a compact grid texture. The visual system intentionally avoids generic SaaS gradients in favor of a calm, focused atmosphere that matches the product promise.
 
 ## License
-This project is available for learning, personal use, and future extension.
+
+This project is available for personal use, learning, and future extension.

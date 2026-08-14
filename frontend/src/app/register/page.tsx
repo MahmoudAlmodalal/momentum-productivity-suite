@@ -97,7 +97,7 @@ export default function RegisterPage() {
   const strengthColors = ['bg-red-500', 'bg-orange-500', 'bg-yellow-500', 'bg-blue-500', 'bg-green-500'];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-white to-blue-50 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-[#f7f8f5] flex items-center justify-center p-4">
       <div className="max-w-md w-full">
         {/* Back to Home */}
         <Link 
@@ -112,11 +112,11 @@ export default function RegisterPage() {
         <div className="bg-white rounded-2xl shadow-xl p-8 border border-gray-100">
           {/* Header */}
           <div className="text-center mb-8">
-            <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-r from-purple-600 to-blue-600 rounded-2xl mb-4">
+            <div className="inline-flex items-center justify-center w-16 h-16 bg-[#17231d] rounded-2xl mb-4">
               <User className="w-8 h-8 text-white" />
             </div>
             <h1 className="text-2xl font-bold text-gray-900 mb-2">Create Account</h1>
-            <p className="text-gray-600">Join LOCKED IN and boost your productivity</p>
+            <p className="text-gray-600">Create a workspace for focused progress</p>
           </div>
 
           {/* Error Message */}
@@ -285,17 +285,17 @@ export default function RegisterPage() {
                   type="checkbox"
                   checked={formData.agreeToTerms}
                   onChange={handleInputChange}
-                  className="h-4 w-4 text-purple-600 focus:ring-purple-500 border-gray-300 rounded"
+                  className="h-4 w-4 text-[#557060] focus:ring-purple-500 border-gray-300 rounded"
                 />
               </div>
               <div className="ml-3 text-sm">
                 <label htmlFor="agreeToTerms" className="text-gray-700">
                   I agree to the{' '}
-                  <Link href="/terms" className="text-purple-600 hover:text-purple-500">
+                  <Link href="/terms" className="text-[#557060] hover:text-[#294334]">
                     Terms and Conditions
                   </Link>{' '}
                   and{' '}
-                  <Link href="/privacy" className="text-purple-600 hover:text-purple-500">
+                  <Link href="/privacy" className="text-[#557060] hover:text-[#294334]">
                     Privacy Policy
                   </Link>
                 </label>
@@ -307,7 +307,7 @@ export default function RegisterPage() {
               type="submit"
               disabled={isLoading}
               className={cn(
-                "w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500 transition-all duration-200",
+                "w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-[#17231d] hover:bg-[#2d4436] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500 transition-all duration-200",
                 isLoading && "opacity-50 cursor-not-allowed"
               )}
             >
@@ -328,7 +328,7 @@ export default function RegisterPage() {
               Already have an account?{' '}
               <Link
                 href="/login"
-                className="font-medium text-purple-600 hover:text-purple-500 transition-colors"
+                className="font-medium text-[#557060] hover:text-[#294334] transition-colors"
               >
                 Sign in here
               </Link>
@@ -339,7 +339,7 @@ export default function RegisterPage() {
         {/* Footer */}
         <div className="text-center mt-8">
           <p className="text-xs text-gray-500">
-            © 2024 LOCKED IN. All rights reserved.
+            © 2026 Momentum. Built for focused progress.
           </p>
         </div>
       </div>

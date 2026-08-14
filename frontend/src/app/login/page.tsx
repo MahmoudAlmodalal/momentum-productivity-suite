@@ -49,7 +49,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-[#f7f8f5] flex items-center justify-center p-4">
       <div className="max-w-md w-full">
         {/* Back to Home */}
         <Link 
@@ -64,20 +64,11 @@ export default function LoginPage() {
         <div className="bg-white rounded-2xl shadow-xl p-8 border border-gray-100">
           {/* Header */}
           <div className="text-center mb-8">
-            <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl mb-4">
+            <div className="inline-flex items-center justify-center w-16 h-16 bg-[#17231d] rounded-2xl mb-4">
               <Lock className="w-8 h-8 text-white" />
             </div>
             <h1 className="text-2xl font-bold text-gray-900 mb-2">Welcome Back</h1>
-            <p className="text-gray-600">Sign in to your LOCKED IN account</p>
-          </div>
-
-          {/* Demo Credentials */}
-          <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
-            <h3 className="text-sm font-medium text-blue-900 mb-2">Demo Credentials:</h3>
-            <div className="text-sm text-blue-800">
-              <p><strong>Email:</strong> demo@lockedin.com</p>
-              <p><strong>Password:</strong> password123</p>
-            </div>
+            <p className="text-gray-600">Sign in to your Momentum workspace</p>
           </div>
 
           {/* Error Message */}
@@ -155,7 +146,7 @@ export default function LoginPage() {
                   type="checkbox"
                   checked={formData.rememberMe}
                   onChange={handleInputChange}
-                  className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+                  className="h-4 w-4 text-[#557060] focus:ring-blue-500 border-gray-300 rounded"
                 />
                 <label htmlFor="rememberMe" className="ml-2 block text-sm text-gray-700">
                   Remember me
@@ -163,7 +154,7 @@ export default function LoginPage() {
               </div>
               <Link
                 href="/forgot"
-                className="text-sm text-blue-600 hover:text-blue-500 transition-colors"
+                className="text-sm text-[#557060] hover:text-[#294334] transition-colors"
               >
                 Forgot password?
               </Link>
@@ -174,7 +165,7 @@ export default function LoginPage() {
               type="submit"
               disabled={isLoading}
               className={cn(
-                "w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all duration-200",
+                "w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-[#17231d] hover:bg-[#2d4436] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all duration-200",
                 isLoading && "opacity-50 cursor-not-allowed"
               )}
             >
@@ -195,7 +186,7 @@ export default function LoginPage() {
               Don't have an account?{' '}
               <Link
                 href="/register"
-                className="font-medium text-blue-600 hover:text-blue-500 transition-colors"
+                className="font-medium text-[#557060] hover:text-[#294334] transition-colors"
               >
                 Sign up here
               </Link>
@@ -206,7 +197,7 @@ export default function LoginPage() {
         {/* Footer */}
         <div className="text-center mt-8">
           <p className="text-xs text-gray-500">
-            © 2024 LOCKED IN. All rights reserved.
+            © 2026 Momentum. Built for focused progress.
           </p>
         </div>
       </div>

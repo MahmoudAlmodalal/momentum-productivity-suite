@@ -1,8 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // Add valid Next.js config here if needed
   reactStrictMode: true,
+  turbopack: {
+    root: process.cwd(),
+  },
 };
 
 export default nextConfig;

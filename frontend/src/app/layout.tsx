@@ -13,8 +13,22 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "LOCKED IN - Modern Productivity Application",
-  description: "A comprehensive productivity application with task management, habit tracking, Pomodoro timer, and calendar integration.",
+  metadataBase: new URL("https://momentum-productivity-suite.vercel.app"),
+  title: {
+    default: "Momentum — A calmer way to make progress",
+    template: "%s | Momentum",
+  },
+  description:
+    "Momentum brings tasks, habits, focus sessions, and reflection into one thoughtful productivity workspace.",
+  applicationName: "Momentum",
+  keywords: ["productivity", "task management", "habit tracking", "focus timer"],
+  openGraph: {
+    title: "Momentum — A calmer way to make progress",
+    description:
+      "A focused workspace for turning intention into consistent progress.",
+    type: "website",
+    siteName: "Momentum",
+  },
 };
 
 export default function RootLayout({
@@ -24,9 +38,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         {children}
       </body>
     </html>

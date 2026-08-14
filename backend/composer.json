@@ -1,9 +1,9 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/laravel",
+    "name": "mahmoudalmodalal/momentum-api",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
-    "keywords": ["laravel", "framework"],
+    "description": "The Laravel API for Momentum, a focused productivity workspace.",
+    "keywords": ["momentum", "productivity", "laravel", "api"],
     "license": "MIT",
     "require": {
         "php": "^8.2",
