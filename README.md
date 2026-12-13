@@ -15,7 +15,7 @@ Momentum combines tasks, habits, focus sessions, calendar planning, and producti
 
 ## Product overview
 
-Momentum gives users one place to plan the day, protect focused work, build repeatable habits, and review the week. The public landing page introduces the product, while the authenticated dashboard provides the operational workspace.
+Momentum gives users one place to plan the day, protect focused work, build repeatable habits, and review the week. The public landing page introduces the product, while the authenticated dashboard provides the operational workspace. The GitHub Pages build is a static frontend preview; registration, sign-in, and persistent account data require a configured API. The frontend bundles its Geist fonts rather than fetching them at build time.
 
 | Area | What it supports |
 | --- | --- |

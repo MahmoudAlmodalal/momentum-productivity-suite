@@ -71,21 +71,12 @@ export default function Home() {
 
   useEffect(() => {
     if (!isLoading && isAuthenticated) {
-      router.push('/dashboard');
+      router.replace('/dashboard');
     }
   }, [isAuthenticated, isLoading, router]);
 
-  if (isLoading) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-[#f7f8f5]">
-        <div className="flex items-center gap-3 text-sm font-medium text-[#52645b]">
-          <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-[#6f907b]" />
-          Preparing your workspace
-        </div>
-      </div>
-    );
-  }
-
+  // Keep public landing content in the static export. The client can redirect
+  // an authenticated visitor after the session check completes.
   return (
     <div className="min-h-screen overflow-hidden bg-[#f7f8f5] text-[#17231d]">
       <header className="sticky top-0 z-50 border-b border-[#dfe6df]/80 bg-[#f7f8f5]/90 backdrop-blur-xl">
